@@ -23,6 +23,14 @@ def build_line() -> str:
     text = " ".join(LINE.split())
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(f"line must be 1-{MAX_CHARS} chars, got {len(text)}")
+    # The gate reads one line: reject anything that would split across lines
+    # or hide the spend itself behind vague wording.
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be exactly one line")
+    if "$100" not in text:
+        raise ValueError("entry must name the $100 being spent")
+    if not text.endswith("."):
+        raise ValueError("entry must end on a full stop, not trail off")
     return text
 
 
